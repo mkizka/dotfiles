@@ -1,0 +1,31 @@
+[bootstrap.packages]
+"apt:git" = "latest"
+"apt:build-essential" = "latest"
+
+[bootstrap.hooks]
+pre-packages = "./scripts/apt-mirror.sh"
+post-dotfiles = "./scripts/brew.sh"
+
+[bootstrap.user]
+login_shell = "/home/linuxbrew/.linuxbrew/bin/zsh"
+
+[dotfiles]
+"~/.Brewfile" = "home/dot_Brewfile"
+"~/.claude/CLAUDE.md" = "home/dot_codex/AGENTS.md"
+"~/.claude/settings.json" = "home/dot_claude/settings.json"
+"~/.codex/AGENTS.md" = "home/dot_codex/AGENTS.md"
+"~/.codex/config.toml/shared" = { source = "home/dot_codex/config.toml", merge = true, prune = true }
+"~/.config/git/ignore" = "home/dot_config/git/ignore"
+"~/.config/husky/init.sh" = "home/dot_config/husky/init.sh"
+"~/.config/mise/config.toml" = "home/dot_config/mise/config.toml"
+"~/.config/starship.toml" = "home/dot_config/starship.toml"
+"~/.gitconfig" = "home/dot_gitconfig"
+"~/.ssh/config" = "home/dot_ssh/config"
+"~/.vimrc" = "home/dot_vimrc"
+"~/.zshrc" = "home/dot_zshrc"
+
+[tasks.bootstrap]
+run = [
+  "skills add mkizka/skills -y --global --skill '*' --agent claude-code codex",
+  "./scripts/wsl.sh",
+]

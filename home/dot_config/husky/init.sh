@@ -1,2 +1,2 @@
 # shellcheck disable=SC2148
-eval "$(mise activate zsh --shims)"
+eval "$(~/.local/bin/mise activate zsh --shims)"
