@@ -20,7 +20,6 @@ idiomatic_version_file_enable_tools = ["node"]
 "~/.config/git/ignore" = {}
 "~/.config/husky/init.sh" = {}
 "~/.config/starship.toml" = {}
-"~/.config/wsl/.wslconfig" = {}
 "~/.gitconfig" = {}
 "~/.ssh/config" = {}
 "~/.vimrc" = {}
@@ -76,24 +75,8 @@ Components: main universe restricted multiverse
 Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
 """
 
-[bootstrap.files."/etc/wsl.conf"]
-owner = "root"
-group = "root"
-mode = "0644"
-replace = true
-content = """
-[interop]
-appendWindowsPath = false
-
-[boot]
-systemd = true
-"""
-
 [bootstrap.user]
 login_shell = "/home/linuxbrew/.linuxbrew/bin/zsh"
 
 [tasks.bootstrap]
-run = [
-  "skills add mkizka/skills -y --global --skill '*' --agent claude-code codex",
-  { task = "setup-wsl" },
-]
+run = "skills add mkizka/skills -y --global --skill '*' --agent claude-code codex"
