@@ -8,7 +8,10 @@ RUN useradd --create-home --groups sudo docker \
 USER docker
 WORKDIR /home/docker
 
-COPY --chown=docker:docker . ./.local/share/chezmoi
-RUN sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply
+COPY --chown=docker:docker . ./ghq/github.com/mkizka/dotfiles
+RUN curl -fsSL https://mise.run | sh
+RUN mkdir -p ~/.config \
+  && ln -s ~/ghq/github.com/mkizka/dotfiles/home/.config/mise ~/.config/mise \
+  && ~/.local/bin/mise bootstrap --yes --update
 
 CMD ["/home/linuxbrew/.linuxbrew/bin/zsh"]

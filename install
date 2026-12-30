@@ -1,4 +1,8 @@
 #!/bin/sh
 set -eu
 
-sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply mkizka
+curl -fsSL https://mise.run | sh
+"$HOME/.local/bin/mise" bootstrap --yes --update \
+  --from https://github.com/mkizka/dotfiles.git \
+  --from-dir "$HOME/ghq/github.com/mkizka/dotfiles" \
+  --config-dir home/.config/mise

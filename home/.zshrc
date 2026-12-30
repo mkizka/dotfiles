@@ -12,7 +12,6 @@ setopt incappendhistory
 alias px='pnpm -s dlx'
 alias gg='ghq get --look'
 alias gd='cd $(ghq list -p | fzf)'
-alias cz=chezmoi
 
 # 1Passwordが使えるように
 alias ssh='/mnt/c/Windows/System32/OpenSSH/ssh.exe'
@@ -36,11 +35,11 @@ bindkey '^H' backward-kill-word  # Ctrl-Backspace
 BROWSER=/mnt/c/Windows/explorer.exe
 
 # cli
-eval "$({{ .homebrewPrefix }}/bin/brew shellenv)"
+export PATH="/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/home/linuxbrew/.linuxbrew/opt/libpq/bin:$PATH"
 eval "$(starship init zsh)"
-eval "$(mise activate zsh)"
-source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+eval "$(~/.local/bin/mise activate zsh)"
+source /home/linuxbrew/.linuxbrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /home/linuxbrew/.linuxbrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # zsh-syntax-highlighting
 ZSH_HIGHLIGHT_STYLES[precommand]='fg=blue'

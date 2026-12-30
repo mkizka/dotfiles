@@ -1,9 +1,0 @@
-[tools]
-deno = "latest"
-ni = "latest"
-node = "lts"
-"npm:skills" = "latest"
-pnpm = "latest"
-
-[settings]
-idiomatic_version_file_enable_tools = ["node"]

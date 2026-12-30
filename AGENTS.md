@@ -1,9 +1,8 @@
-このリポジトリはchezmoiで管理するdotfiles。WSL2とDockerがターゲット。
+このリポジトリは`mise bootstrap`で管理するdotfiles。WSL2とDockerがターゲット。
 
 ## スクリプト
 
-- `./scripts/update.sh` — `$HOME` 側で `brew install` した分を `dot_Brewfile` にダンプし、`chezmoi re-add` で取り込み直す（逆方向の同期用）
-- `./scripts/lint.sh` — `.sh` と、`chezmoi execute-template` で展開した `.sh.tmpl` の両方を shellcheck にかける
+- `./scripts/lint.sh` — シェルスクリプトを shellcheck にかける
 
 ## 動作確認
 
