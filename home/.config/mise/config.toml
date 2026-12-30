@@ -9,4 +9,91 @@ node = "lts"
 pnpm = "latest"
 
 [settings]
+dotfiles.root = "~/ghq/github.com/mkizka/dotfiles/home"
 idiomatic_version_file_enable_tools = ["node"]
+
+[dotfiles]
+"~/.claude/CLAUDE.md" = {}
+"~/.claude/settings.json" = {}
+"~/.codex/AGENTS.md" = {}
+"~/.codex/config.toml/shared" = { merge = true, prune = true }
+"~/.config/git/ignore" = {}
+"~/.config/husky/init.sh" = {}
+"~/.config/starship.toml" = {}
+"~/.config/wsl/.wslconfig" = {}
+"~/.gitconfig" = {}
+"~/.ssh/config" = {}
+"~/.vimrc" = {}
+"~/.zshrc" = {}
+
+[bootstrap.packages]
+"apt:git" = "latest"
+"apt:build-essential" = "latest"
+"brew:aria2" = "latest"
+"brew:awscli" = "latest"
+"brew:fzf" = "latest"
+"brew:gh" = "latest"
+"brew:ghq" = "latest"
+"brew:git" = "latest"
+"brew:goat" = "latest"
+"brew:htop" = "latest"
+"brew:jq" = "latest"
+"brew:libpq" = "latest"
+"brew:pinact" = "latest"
+"brew:railway" = "latest"
+"brew:ripgrep" = "latest"
+"brew:shellcheck" = "latest"
+"brew:starship" = "latest"
+"brew:tree" = "latest"
+"brew:unzip" = "latest"
+"brew:vim" = "latest"
+"brew:watch" = "latest"
+"brew:websocat" = "latest"
+"brew:wget" = "latest"
+"brew:whois" = "latest"
+"brew:zsh" = "latest"
+"brew:zsh-autosuggestions" = "latest"
+"brew:zsh-syntax-highlighting" = "latest"
+
+[bootstrap.files."/etc/apt/sources.list.d/ubuntu.sources"]
+phase = "pre-packages"
+owner = "root"
+group = "root"
+mode = "0644"
+template = true
+content = """
+{% set codename = exec(command=". /etc/os-release && echo $VERSION_CODENAME") -%}
+Types: deb
+URIs: https://ftp.udx.icscoe.jp/Linux/ubuntu/
+Suites: {{ codename }} {{ codename }}-updates {{ codename }}-backports
+Components: main universe restricted multiverse
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+
+Types: deb
+URIs: http://security.ubuntu.com/ubuntu/
+Suites: {{ codename }}-security
+Components: main universe restricted multiverse
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+"""
+
+[bootstrap.files."/etc/wsl.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+replace = true
+content = """
+[interop]
+appendWindowsPath = false
+
+[boot]
+systemd = true
+"""
+
+[bootstrap.user]
+login_shell = "/home/linuxbrew/.linuxbrew/bin/zsh"
+
+[tasks.bootstrap]
+run = [
+  "skills add mkizka/skills -y --global --skill '*' --agent claude-code codex",
+  { task = "setup-wsl" },
+]
