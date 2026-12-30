@@ -5,7 +5,6 @@ deno = "latest"
 ni = "latest"
 node = "lts"
 "npm:sentry" = "latest"
-"npm:skills" = "latest"
 pnpm = "latest"
 
 [settings]
@@ -77,6 +76,3 @@ Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
 
 [bootstrap.user]
 login_shell = "/home/linuxbrew/.linuxbrew/bin/zsh"
-
-[tasks.bootstrap]
-run = "skills add mkizka/skills -y --global --skill '*' --agent claude-code codex"
