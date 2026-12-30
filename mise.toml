@@ -35,18 +35,18 @@ post-packages = "~/.local/bin/mise bootstrap packages prune --manager brew --yes
 login_shell = "/home/linuxbrew/.linuxbrew/bin/zsh"
 
 [dotfiles]
-"~/.claude/CLAUDE.md" = "home/dot_codex/AGENTS.md"
-"~/.claude/settings.json" = "home/dot_claude/settings.json"
-"~/.codex/AGENTS.md" = "home/dot_codex/AGENTS.md"
-"~/.codex/config.toml/shared" = { source = "home/dot_codex/config.toml", merge = true, prune = true }
-"~/.config/git/ignore" = "home/dot_config/git/ignore"
-"~/.config/husky/init.sh" = "home/dot_config/husky/init.sh"
-"~/.config/mise/config.toml" = "home/dot_config/mise/config.toml"
-"~/.config/starship.toml" = "home/dot_config/starship.toml"
-"~/.gitconfig" = "home/dot_gitconfig"
-"~/.ssh/config" = "home/dot_ssh/config"
-"~/.vimrc" = "home/dot_vimrc"
-"~/.zshrc" = "home/dot_zshrc"
+"~/.claude/CLAUDE.md" = "home/.codex/AGENTS.md"
+"~/.claude/settings.json" = "home/.claude/settings.json"
+"~/.codex/AGENTS.md" = "home/.codex/AGENTS.md"
+"~/.codex/config.toml/shared" = { source = "home/.codex/config.toml", merge = true, prune = true }
+"~/.config/git/ignore" = "home/.config/git/ignore"
+"~/.config/husky/init.sh" = "home/.config/husky/init.sh"
+"~/.config/mise/config.toml" = "home/.config/mise/config.toml"
+"~/.config/starship.toml" = "home/.config/starship.toml"
+"~/.gitconfig" = "home/.gitconfig"
+"~/.ssh/config" = "home/.ssh/config"
+"~/.vimrc" = "home/.vimrc"
+"~/.zshrc" = "home/.zshrc"
 
 [tasks.bootstrap]
 run = [
