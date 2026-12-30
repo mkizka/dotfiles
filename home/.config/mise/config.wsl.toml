@@ -1,6 +1,15 @@
 [dotfiles]
 "~/.config/wsl/.wslconfig" = {}
 
+[bootstrap.groups.docker]
+system = true
+
+[bootstrap.groups.ubuntu]
+
+[bootstrap.users.ubuntu]
+group = "ubuntu"
+groups = ["docker"]
+
 [bootstrap.apt.sources.docker]
 uris = "https://download.docker.com/linux/ubuntu"
 components = "stable"
