@@ -35,11 +35,11 @@ bindkey '^H' backward-kill-word  # Ctrl-Backspace
 BROWSER=/mnt/c/Windows/explorer.exe
 
 # cli
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+export PATH="/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/home/linuxbrew/.linuxbrew/opt/libpq/bin:$PATH"
 eval "$(starship init zsh)"
 eval "$(~/.local/bin/mise activate zsh)"
-source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+source /home/linuxbrew/.linuxbrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /home/linuxbrew/.linuxbrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # zsh-syntax-highlighting
 ZSH_HIGHLIGHT_STYLES[precommand]='fg=blue'

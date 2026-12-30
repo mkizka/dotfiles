@@ -1,7 +1,10 @@
 [tools]
+claude = "latest"
+codex = "latest"
 deno = "latest"
 ni = "latest"
 node = "lts"
+"npm:sentry" = "latest"
 "npm:skills" = "latest"
 pnpm = "latest"
 

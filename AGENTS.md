@@ -2,7 +2,6 @@
 
 ## スクリプト
 
-- `./scripts/update.sh` — `$HOME` 側で `brew install` した分を `home/dot_Brewfile` にダンプする
 - `./scripts/lint.sh` — シェルスクリプトを shellcheck にかける
 
 ## 動作確認
