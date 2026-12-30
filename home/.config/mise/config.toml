@@ -20,26 +20,14 @@ idiomatic_version_file_enable_tools = ["node"]
 "~/.config/git/ignore" = {}
 "~/.config/husky/init.sh" = {}
 "~/.config/starship.toml" = {}
-"~/.config/wsl/.wslconfig" = {}
 "~/.gitconfig" = {}
 "~/.ssh/config" = {}
 "~/.vimrc" = {}
 "~/.zshrc" = {}
 
-[bootstrap.apt.sources.docker]
-uris = "https://download.docker.com/linux/ubuntu"
-components = "stable"
-key = "https://download.docker.com/linux/ubuntu/gpg"
-fingerprint = "9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88"
-
 [bootstrap.packages]
 "apt:git" = "latest"
 "apt:build-essential" = "latest"
-"apt:containerd.io" = "latest"
-"apt:docker-buildx-plugin" = "latest"
-"apt:docker-ce" = "latest"
-"apt:docker-ce-cli" = "latest"
-"apt:docker-compose-plugin" = "latest"
 "brew:aria2" = "latest"
 "brew:awscli" = "latest"
 "brew:fzf" = "latest"
@@ -87,24 +75,8 @@ Components: main universe restricted multiverse
 Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
 """
 
-[bootstrap.files."/etc/wsl.conf"]
-owner = "root"
-group = "root"
-mode = "0644"
-replace = true
-content = """
-[interop]
-appendWindowsPath = false
-
-[boot]
-systemd = true
-"""
-
 [bootstrap.user]
 login_shell = "/home/linuxbrew/.linuxbrew/bin/zsh"
 
 [tasks.bootstrap]
-run = [
-  "skills add mkizka/skills -y --global --skill '*' --agent claude-code codex",
-  { task = "setup-wsl" },
-]
+run = "skills add mkizka/skills -y --global --skill '*' --agent claude-code codex"
