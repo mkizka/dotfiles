@@ -13,3 +13,10 @@ source = "https://github.com/DietrichGebert/ponytail.git"
 
 [plugins."ponytail@ponytail"]
 enabled = true
+
+[marketplaces.mkizka-skills]
+source_type = "git"
+source = "https://github.com/mkizka/skills.git"
+
+[plugins."mkizka@mkizka-skills"]
+enabled = true
