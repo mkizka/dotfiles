@@ -38,6 +38,9 @@ BROWSER=/mnt/c/Windows/explorer.exe
 export PATH="/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/home/linuxbrew/.linuxbrew/opt/libpq/bin:$PATH"
 eval "$(starship init zsh)"
 eval "$(~/.local/bin/mise activate zsh)"
+(( $+commands[code] )) || code() {
+    "$(wslpath "$(/mnt/c/Windows/System32/where.exe '$PATH:code' | head -n 1 | tr -d '\r')")" "$@"
+}
 source /home/linuxbrew/.linuxbrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /home/linuxbrew/.linuxbrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
